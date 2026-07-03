@@ -1,0 +1,11 @@
+where{
+	"folders": [
+		{
+			"path": "../../../backend"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {}
+}

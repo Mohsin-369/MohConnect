@@ -1,0 +1,118 @@
+/* --- Core CSS Reset & Design Tokens (Maximalist Theme) --- */
+
+:root {
+  /* Day Theme (Light Contrast Cream) - Default Variables */
+  --bg-primary: #FAF9F6;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F0EFEA;
+  --text-primary: #111111;
+  --text-secondary: #5E5D62;
+  --border-color: #111111;
+  --border-soft: rgba(17, 17, 17, 0.15);
+  --accent-color: #111111;
+  --accent-neon: #FF6B00; /* Neon Orange accent */
+  --accent-neon-glow: rgba(255, 107, 0, 0.2);
+  --button-bg: #111111;
+  --button-text: #FAF9F6;
+  --button-border: #111111;
+  --button-bg-hover: #FAF9F6;
+  --button-text-hover: #111111;
+  --card-shadow: 6px 6px 0px 0px #111111;
+  --card-shadow-hover: 12px 12px 0px 0px #111111;
+  
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.15s ease-out;
+}
+
+[data-theme="dark"] {
+  /* Night Theme (Electric Pitch Black) */
+  --bg-primary: #080809;
+  --bg-secondary: #121214;
+  --bg-tertiary: #1C1C1F;
+  --text-primary: #FAF9F6;
+  --text-secondary: #A0A0A5;
+  --border-color: #FAF9F6;
+  --border-soft: rgba(250, 249, 246, 0.15);
+  --accent-color: #FAF9F6;
+  --accent-neon: #00FF66; /* Electric green */
+  --accent-neon-glow: rgba(0, 255, 102, 0.25);
+  --button-bg: #FAF9F6;
+  --button-text: #080809;
+  --button-border: #FAF9F6;
+  --button-bg-hover: #080809;
+  --button-text-hover: #FAF9F6;
+  --card-shadow: 6px 6px 0px 0px #FAF9F6;
+  --card-shadow-hover: 12px 12px 0px 0px #FAF9F6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border: 3px solid var(--bg-primary);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-primary);
+}
+
+/* Global transitions for links */
+a {
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+/* Utility Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes textPulse {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+@keyframes wave {
+  0% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0.3); }
+}

@@ -1,0 +1,637 @@
+.landingNew,
+.pageEarthWrap {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.landingNew::after,
+.pageEarthWrap::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--accent-neon-glow) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.landingNav,
+.navBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px clamp(18px, 6vw, 64px);
+  background: rgba(var(--bg-primary), 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 2px solid var(--border-color);
+  width: 100%;
+}
+
+.landingNav h2,
+.navBarBrand h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.landingNav .navlist,
+.navBarActions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.theme-toggle-btn {
+  background: transparent;
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  transform: rotate(30deg) scale(1.05);
+}
+
+.landingLink,
+.landingBtn,
+.landingPrimary,
+.landingSecondary,
+.btnEarthGhost,
+.btnEarthPrimary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0px;
+
+  border: 2px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: var(--transition-smooth);
+}
+
+.landingLink::before,
+.landingBtn::before,
+.landingPrimary::before,
+.landingSecondary::before,
+.btnEarthGhost::before,
+.btnEarthPrimary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--button-bg-hover);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  z-index: -1;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.landingLink:hover::before,
+.landingBtn:hover::before,
+.landingPrimary:hover::before,
+.landingSecondary:hover::before,
+.btnEarthGhost:hover::before,
+.btnEarthPrimary:hover::before {
+  transform: scaleY(1);
+  transform-origin: top;
+}
+
+.landingLink:hover,
+.landingBtn:hover,
+.landingPrimary:hover,
+.landingSecondary:hover,
+.btnEarthGhost:hover,
+.btnEarthPrimary:hover {
+  color: var(--button-text-hover) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 4px 4px 0px var(--accent-neon);
+}
+
+.landingBtn,
+.landingPrimary,
+.btnEarthPrimary {
+  background: var(--button-bg);
+  color: var(--button-text) !important;
+}
+
+.landingBtn::before,
+.landingPrimary::before,
+.btnEarthPrimary::before {
+  background: var(--bg-primary);
+}
+
+.landingBtn:hover,
+.landingPrimary:hover,
+.btnEarthPrimary:hover {
+  color: var(--text-primary) !important;
+}
+
+.landingHero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px clamp(18px, 6vw, 64px);
+  align-items: center;
+  z-index: 1;
+}
+
+.landingCopy {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.landingPill {
+  display: inline-block;
+  padding: 6px 16px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 2px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  box-shadow: 3px 3px 0px var(--border-color);
+}
+
+.landingTitle {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6.5vw, 6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin: 0 0 24px 0;
+  text-transform: uppercase;
+}
+
+.landingTitle span {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--border-color);
+}
+
+.landingSub {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 0 36px 0;
+}
+
+.landingCtas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.landingVisual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.landingCard {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.landingCard:hover {
+  transform: translate(-6px, -6px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.landingCardVisual {
+  grid-column: span 2;
+  height: 380px;
+}
+
+.visualBody {
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.p2p-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 580px;
+  display: block;
+}
+
+.landingCardD {
+  grid-column: span 2;
+  padding: 16px;
+}
+
+.landingCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-color);
+  background: var(--bg-tertiary);
+}
+
+.landingCardTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.dots-wrapper {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+}
+
+.dotG {
+  background: #FF3B30;
+}
+
+.dotY {
+  background: #FFCC00;
+}
+
+.dotR {
+  background: #34C759;
+}
+
+.landingCardBody {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.fakeVideoLoop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.fakeVideoControls {
+  z-index: 1;
+  align-self: flex-start;
+  display: flex;
+  gap: 8px;
+}
+
+.fakePill {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #FAF9F6;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.waveform-canvas {
+  align-self: flex-end;
+  height: 40px;
+  width: 120px;
+  z-index: 1;
+}
+
+.terminal-body {
+  flex: 1;
+  padding: 16px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  background: #111111;
+  color: #00FF66;
+  overflow-y: auto;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-line {
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.bento-chat-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--bg-secondary);
+}
+
+.landingChatBubble {
+  padding: 10px 12px;
+  border: 2px solid var(--border-color);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  max-width: 90%;
+  border-radius: 4px;
+}
+
+.landingChatBubble.left {
+  align-self: flex-start;
+  background: var(--bg-tertiary);
+  border-top-left-radius: 0px;
+}
+
+.landingChatBubble.right {
+  align-self: flex-end;
+  background: var(--accent-neon-glow);
+  border-top-right-radius: 0px;
+}
+
+.tech-details-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  text-align: center;
+}
+
+.tech-spec {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid var(--border-color);
+  padding: 8px;
+  background: var(--bg-tertiary);
+  text-transform: uppercase;
+}
+
+.navBarEarth {
+  background: var(--bg-primary);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.navIconEarth {
+  color: var(--text-primary) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 0px !important;
+  padding: 8px !important;
+  margin-right: 12px !important;
+  background: var(--bg-secondary) !important;
+}
+
+.navLinkEarth {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.meetContainer {
+  display: flex;
+  flex: 1;
+  padding: 60px clamp(18px, 6vw, 64px);
+  gap: 60px;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  width: 100%;
+}
+
+.leftPanelEarth h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.earthLead {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent-neon);
+  margin-bottom: 12px;
+}
+
+.earthBody {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin-bottom: 36px;
+}
+
+.meetJoinRowEarth {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  border-radius: 0px;
+  width: 100%;
+  max-width: 500px;
+  align-items: center;
+}
+
+.meetJoinRowEarth :global(.MuiTextField-root) {
+  flex: 1;
+}
+
+.radar-svg {
+  width: min(440px, 40vw);
+  height: auto;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  transition: var(--transition-smooth);
+  display: block;
+}
+
+.radar-svg:hover {
+  transform: rotate(-1.5deg) scale(1.03);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.historyPageEarth {
+  display: flex;
+  flex-direction: column;
+}
+
+.historyNavTitles {
+  flex: 1;
+}
+
+.historyTitleEarth {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.historySubtitleEarth {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.historyListEarth {
+  padding: 40px clamp(18px, 6vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.historyCardEarth {
+  border-radius: 0px !important;
+  background: var(--bg-secondary) !important;
+  border: 2px solid var(--border-color) !important;
+  box-shadow: 4px 4px 0px var(--border-color);
+  transition: var(--transition-smooth) !important;
+}
+
+.historyCardEarth:hover {
+  transform: translate(-4px, -4px) !important;
+  box-shadow: 8px 8px 0px var(--accent-neon) !important;
+}
+
+.historyCardCode {
+  font-family: var(--font-display) !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 8px !important;
+}
+
+.historyCardDate {
+  font-family: 'Courier New', Courier, monospace !important;
+  font-size: 0.9rem !important;
+  color: var(--text-secondary) !important;
+}
+
+@media (max-width: 1024px) {
+
+  .landingHero,
+  .meetContainer {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 40px;
+    gap: 40px;
+  }
+
+  .landingCopy,
+  .leftPanelEarth {
+    align-items: center;
+  }
+
+  .landingSub,
+  .earthBody {
+    margin: 0 auto 24px auto;
+  }
+
+  .meetJoinRowEarth {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .landingNav,
+  .navBar {
+    padding: 16px;
+  }
+
+  .landingNav h2,
+  .navBarBrand h2 {
+    font-size: 1.4rem;
+  }
+
+  .landingVisual {
+    grid-template-columns: 1fr;
+  }
+
+  .landingCardA,
+  .landingCardB,
+  .landingCardC {
+    grid-column: span 1;
+  }
+
+  .tech-details-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

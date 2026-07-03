@@ -1,0 +1,226 @@
+
+.meetVideoContainer {
+    position: relative;
+    height: 100vh;
+    background-color: var(--bg-primary);
+    background-image: 
+        linear-gradient(var(--border-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text-primary);
+    overflow: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    padding: 24px;
+    gap: 16px;
+    height: calc(100vh - 100px);
+}
+
+.mainVideo {
+    width: 100%;
+    height: 100%;
+    max-height: calc(100vh - 220px);
+    border-radius: 12px;
+    background: #000000;
+    object-fit: cover;
+    border: 3px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition-smooth);
+}
+
+.buttonContainers {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--bg-secondary);
+    border: 3px solid var(--border-color);
+    box-shadow: 6px 6px 0px var(--border-color);
+    z-index: 10;
+    border-radius: 0px;
+}
+
+.buttonContainers :global(.MuiIconButton-root) {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 0px;
+    padding: 10px;
+    transition: var(--transition-smooth);
+}
+
+.buttonContainers :global(.MuiIconButton-root:hover) {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    transform: scale(1.05);
+}
+
+.thumbnails {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 12px;
+    overflow-x: auto;
+    width: 100%;
+    z-index: 2;
+}
+
+.thumb {
+    width: 220px;
+    height: 124px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #000000;
+    cursor: pointer;
+    flex: 0 0 auto;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition-smooth);
+}
+
+.thumb:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.thumbActive {
+    border-color: var(--accent-neon) !important;
+    border-width: 3px;
+}
+
+.chatRoom {
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.chatContainer {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chatHeader h1 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.chatSubTitle {
+    margin: 4px 0 16px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.chattingDisplay {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-color);
+    margin-bottom: 74px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chatMsgRow {
+    display: flex;
+    justify-content: flex-start;
+    margin: 4px 0;
+}
+
+.chatMsgRowMe {
+    justify-content: flex-end;
+}
+
+.chatBubble {
+    max-width: 85%;
+    border: 2px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.chatBubbleOther {
+    background: var(--bg-secondary);
+    border-top-left-radius: 0px;
+}
+
+.chatBubbleMe {
+    background: var(--accent-neon-glow);
+    border-top-right-radius: 0px;
+}
+
+.chatMeta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.chatSender {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.chatTime {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.chatText {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.chattingArea {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 10px;
+    background: var(--bg-secondary);
+    padding: 12px 0 0;
+}
+
+.sendBtn {
+    border-radius: 0px !important;
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    background: var(--button-bg) !important;
+    color: var(--button-text) !important;
+    border: 2px solid var(--border-color) !important;
+}
+
+.sendBtn:hover {
+    background: var(--button-bg-hover) !important;
+    color: var(--button-text-hover) !important;
+}
