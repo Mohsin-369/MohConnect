@@ -102,65 +102,68 @@ Go to `http://localhost:3000` to start meeting!
 
 ---
 
-## 🌐 Deployment Guide & Suggestions
+## 🌐 How I Deploy & Host MohConnect
 
-Deploying a real-time WebRTC + WebSockets application requires choosing the right environment. Because WebSockets require a **persistent connection**, traditional serverless platforms (like Vercel or Netlify) **cannot host the backend server**.
+When deploying a real-time WebRTC and WebSocket app like MohConnect, choosing the right hosting environment is super important. Because WebSockets require a **persistent connection**, traditional serverless platforms (like Vercel or Netlify) **cannot run the backend Node/Socket.io server**.
 
-Here are the recommended deployment combinations:
+Here are the hosting setups I recommend:
 
-### Option A: Render (Free & Simplest - Full Stack)
-[Render](https://render.com) allows hosting both static React sites and persistent Node.js servers under one dashboard.
+### Option A: Render (Easiest Full-Stack Setup)
+I like Render because I can host both my React frontend and Node.js backend in one dashboard.
 
-#### 1. Deploy the Backend (Web Service)
+#### 1. Hosting my Backend (Web Service)
 - **Service Type:** Web Service
 - **Root Directory:** `backend`
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
 - **Environment Variables:**
-  - `MONGO_URI`: *Your MongoDB connection string*
-  - `CORS_ORIGIN`: *Your Frontend Render URL (e.g., `https://mohconnect.onrender.com`)*
-  - `PORT`: `8000` (Render will automatically bind it)
+  - `MONGO_URI`: `your_mongodb_connection_string` (Replace this with your actual MongoDB Atlas connection string. Keep it secure!)
+  - `CORS_ORIGIN`: `https://your-frontend-domain.onrender.com` (Use your actual frontend URL, without a trailing slash)
+  - `PORT`: `8000` (Render binds to this automatically)
 
-#### 2. Deploy the Frontend (Static Site)
+#### 2. Hosting my Frontend (Static Site)
 - **Service Type:** Static Site
 - **Root Directory:** `frontend`
 - **Build Command:** `npm install && npm run build`
 - **Publish Directory:** `build`
 - **Environment Variables:**
-  - `REACT_APP_SERVER_URL`: *Your Backend Render Web Service URL (e.g., `https://mohconnect-api.onrender.com`)*
+  - `REACT_APP_SERVER_URL`: `https://your-backend-domain.onrender.com` (Your deployed Render backend URL)
 
 ---
 
-### Option B: Vercel (Frontend) + Railway (Backend) — *Highly Recommended*
-For the best performance, host the frontend on Vercel's global edge network, and host the WebSocket backend on Railway's low-latency containers.
+### Option B: Vercel (Frontend) + Railway (Backend) — *My Personal Recommendation*
+For optimal performance, I host my frontend on Vercel's global edge network and run the backend on Railway for low-latency WebSocket connections.
 
-#### 1. Deploy Backend to Railway
-- Log in to [Railway](https://railway.app), create a new project, and link your Github repository.
-- Specify the root directory as `backend`. Railway will auto-detect the Node.js project.
-- In **Variables**, add:
-  - `MONGO_URI`: *Your MongoDB connection string*
-  - `CORS_ORIGIN`: *Your Vercel deployment URL (e.g., `https://mohconnect.vercel.app`)*
+#### 1. Deploying the Backend to Railway
+- I sign in to [Railway](https://railway.app), start a new project, and hook up this GitHub repository.
+- I configure the root directory to `backend`. Railway automatically detects the Node.js project.
+- In **Variables**, I set up:
+  - `MONGO_URI`: `your_mongodb_connection_string` (Never commit your real database passwords to Git!)
+  - `CORS_ORIGIN`: `https://mohconnect.vercel.app` (My Vercel frontend URL, no trailing slash)
   - `PORT`: `8000`
-- Deploy, and copy your public Railway URL (e.g., `https://mohconnect-production.up.railway.app`).
+- I deploy and copy the public Railway domain generated for the backend (e.g. `https://mohconnect-backend.up.railway.app`).
 
-#### 2. Deploy Frontend to Vercel
-- Log in to [Vercel](https://vercel.com) and import your repository.
-- Set the **Root Directory** to `frontend`.
-- Vercel will automatically set the framework preset to `Create React App`.
-- In **Environment Variables**, add:
-  - `REACT_APP_SERVER_URL`: *Your Railway backend URL*
-- Click **Deploy**. Vercel will build and serve your static React bundle.
+#### 2. Deploying the Frontend to Vercel
+- I import this repository on Vercel and set the **Root Directory** to `frontend`.
+- Vercel automatically sets the framework preset to `Create React App`.
+- In **Environment Variables**, I add:
+  - `REACT_APP_SERVER_URL`: `https://mohconnect-backend.up.railway.app` (The Railway backend URL)
+- I hit **Deploy** and let Vercel compile and host the static bundle.
 
 ---
 
-### ⚠️ Critical Deployment Gotchas (Read Before Deploying!)
+### ⚠️ My Troubleshooting Tips & Critical Gotchas
 
-1. **HTTPS is Mandatory for WebRTC:** 
-   Browsers block access to the camera and microphone (`navigator.mediaDevices.getUserMedia`) on unencrypted HTTP connections. You **must** access your app via `https://` in production. Both Vercel and Render automatically provide free SSL certificates.
-2. **CORS Configuration:**
-   Ensure your backend's `CORS_ORIGIN` matches the exact URL of your deployed frontend (including `https://` and without a trailing slash). Otherwise, your frontend will fail to connect to the signaling server.
-3. **Render Spin-Up Delay:**
-   If you are on Render's free tier, the backend web service will go to sleep after 15 minutes of inactivity. When a user first loads the app, it may take 50–90 seconds for the backend to spin back up.
+If you get a **"Something went wrong"** message or connection issues, check these:
+
+1. **The HTTPS/HTTP Mixed Content Block**
+   If you host the frontend on a secure site (like `https://mohconnect.vercel.app`) but point the backend URL to `http://localhost:8000` or an unencrypted `http://` server, browsers will block all requests due to **Mixed Content Security**. You must run both locally over HTTP (e.g., `http://localhost:3000` and `http://localhost:8000`), or deploy both with secure `https://` URLs.
+2. **CORS Credentials Configuration**
+   By default, the server uses cookie/session credentials support. If your backend's `CORS_ORIGIN` is configured to `*` (wildcard) while `credentials: true` is set, browsers will block the API requests. I have patched this in the backend so it dynamically echoes back the incoming request origin (via `origin: true`) to satisfy credential requirements.
+3. **HTTPS is Mandatory for Camera & Microphone Access**
+   Chrome and Safari block microphone and camera permissions (`navigator.mediaDevices.getUserMedia`) on unsecured HTTP connections. You must access the production app via `https://` to speak or share video.
+4. **Render Free Tier Sleep Mode**
+   If you host the backend on Render's free tier, the service automatically sleeps after 15 minutes of inactivity. When someone first visits the site, it will take 50 to 90 seconds for the backend server to wake up and connect.
 
 ---
 

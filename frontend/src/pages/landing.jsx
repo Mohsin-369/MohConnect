@@ -39,6 +39,8 @@ function P2PConnectionVisual() {
     <g transform="translate(15, 15)">
                 <rect x="0" y="0" width="275" height="110" fill="#151518" stroke="var(--border-soft)" strokeWidth="1.5" rx="8" />
                 <g transform="translate(137, 50)">
+                    <circle cx="0" cy="-12" r="18" fill="url(#avatarGrad1)" />
+                    <path d="M -30,22 C -30,6 -18,8 0,8 C 18,8 30,6 30,22 Z" fill="url(#avatarGrad1)" />
                     <circle cx="0" cy="-12" r="28" fill="none" stroke="var(--accent-neon)" strokeWidth="1.5" opacity="0.5">
                         <animate attributeName="r" values="22;35;22" dur="2s" repeatCount="indefinite" />
                         <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite" />

@@ -17,6 +17,7 @@ import SentimentSatisfiedAltIcon from '@mui/icons-material/SentimentSatisfiedAlt
 import LockIcon from '@mui/icons-material/Lock';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import server from '../environment';
+import Ferrofluid from './Ferrofluid';
 
 
 
@@ -606,7 +607,25 @@ export default function VideoMeetComponent() {
 
             {askForUsername === true ?
 
-                <div className="landingNew" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}>
+                <div className="landingNew" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, position: "relative" }}>
+                    <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, zIndex: 0 }}>
+                        <Ferrofluid
+                            colors={["#ffffff","#ffffff","#ffffff"]}
+                            speed={0.5}
+                            scale={1.6}
+                            turbulence={1}
+                            fluidity={0.1}
+                            rimWidth={0.2}
+                            sharpness={2.5}
+                            shimmer={1.5}
+                            glow={2}
+                            flowDirection="down"
+                            opacity={1}
+                            mouseInteraction
+                            mouseStrength={1}
+                            mouseRadius={0.35}
+                        />
+                    </div>
                     <div style={{ 
                         width: "min(920px, 100%)", 
                         background: "var(--bg-secondary)", 
@@ -616,7 +635,8 @@ export default function VideoMeetComponent() {
                         display: "grid", 
                         gridTemplateColumns: "1.1fr 0.9fr", 
                         gap: 24,
-                        color: "var(--text-primary)"
+                        color: "var(--text-primary)",
+                        zIndex: 1
                     }}>
                         <div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>

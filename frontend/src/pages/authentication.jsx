@@ -16,6 +16,7 @@ import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useNavigate } from 'react-router-dom';
+import Ferrofluid from './Ferrofluid';
 
 export default function Authentication() {
     const [username, setUsername] = React.useState("");
@@ -128,8 +129,26 @@ export default function Authentication() {
                         position: "relative"
                     }}
                 >
+                    <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, zIndex: 0 }}>
+                        <Ferrofluid
+                            colors={["#ffffff","#ffffff","#ffffff"]}
+                            speed={0.5}
+                            scale={1.6}
+                            turbulence={1}
+                            fluidity={0.1}
+                            rimWidth={0.2}
+                            sharpness={2.5}
+                            shimmer={1.5}
+                            glow={2}
+                            flowDirection="down"
+                            opacity={1}
+                            mouseInteraction
+                            mouseStrength={1}
+                            mouseRadius={0.35}
+                        />
+                    </div>
 
-                    <Box sx={{ alignSelf: "flex-start" }}>
+                    <Box sx={{ alignSelf: "flex-start", zIndex: 1 }}>
                         <Button 
                             startIcon={<ArrowBackIcon />}
                             onClick={() => navigate("/")}
@@ -151,9 +170,8 @@ export default function Authentication() {
                         <Typography variant="h3" sx={{ fontWeight: 800, lineHeight: 0.95, mt: 1, mb: 2, letterSpacing: "-0.03em" }}>
                             ESTABLISH YOUR HANDSHAKE
                         </Typography>
-                        <Typography sx={{ opacity: 0.82, lineHeight: 1.5, fontSize: "1.1rem" }}>
-                            Enter the secure conferencing environment. 
-                            MohConnect establishes low-latency RTCPeerConnection lines directly between client instances, bypassing central storage relays.
+                        <Typography sx={{ opacity: 0.85, lineHeight: 1.6, fontSize: "1.25rem", fontStyle: "italic", fontWeight: 300, borderLeft: "4px solid var(--accent-neon)", pl: 3, my: 3 }}>
+                            "Connection is the energy that exists between people when they feel seen, heard, and valued; when they can give and receive without judgment."
                         </Typography>
                         <Divider sx={{ my: 4, borderColor: isDark ? "rgba(255,255,255,0.15)" : "rgba(17,17,17,0.15)", borderWidth: "1px" }} />
                         <Typography sx={{ opacity: 0.7, fontSize: "0.95rem", fontStyle: "italic" }}>
@@ -161,7 +179,7 @@ export default function Authentication() {
                         </Typography>
                     </Box>
 
-                    <Box sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <Box sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 1 }}>
                         <Typography variant="caption" sx={{ color: "text.secondary" }}>
                             MohConnect. © 2026. ALL RIGHTS RESERVED.
                         </Typography>

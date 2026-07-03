@@ -37,7 +37,7 @@ process.on("SIGINT", () => server.close(() => process.exit(0)));
 
 app.use(
   cors({
-    origin: corsOrigin === "*" ? "*" : corsOrigin.split(",").map((s) => s.trim()),
+    origin: corsOrigin === "*" ? true : corsOrigin.split(",").map((s) => s.trim()),
     credentials: true,
   })
 );

@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography';
 import { IconButton } from '@mui/material';
 import '../App.css';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import Ferrofluid from './Ferrofluid';
 
 export default function History() {
     const { getHistoryOfUser } = useContext(AuthContext);
@@ -35,8 +36,26 @@ export default function History() {
     }
 
     return (
-        <div className="pageEarthWrap historyPageEarth">
-            <div className="navBar navBarEarth historyNavEarth">
+        <div className="pageEarthWrap historyPageEarth" style={{ position: 'relative' }}>
+            <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, zIndex: 0 }}>
+                <Ferrofluid
+                    colors={["#ffffff","#ffffff","#ffffff"]}
+                    speed={0.5}
+                    scale={1.6}
+                    turbulence={1}
+                    fluidity={0.1}
+                    rimWidth={0.2}
+                    sharpness={2.5}
+                    shimmer={1.5}
+                    glow={2}
+                    flowDirection="down"
+                    opacity={1}
+                    mouseInteraction
+                    mouseStrength={1}
+                    mouseRadius={0.35}
+                />
+            </div>
+            <div className="navBar navBarEarth historyNavEarth" style={{ position: "relative", zIndex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                     <IconButton className="navIconEarth" onClick={() => routeTo("/home")} aria-label="Home">
                         <ArrowBackIcon />
@@ -54,7 +73,7 @@ export default function History() {
                 </div>
             </div>
 
-            <div className="historyListEarth">
+            <div className="historyListEarth" style={{ position: "relative", zIndex: 1 }}>
                 {(meetings.length !== 0) ? meetings.map((e, i) => (
                     <Card key={`${e.meetingCode}-${e.date ?? i}`} className="historyCardEarth" elevation={0}>
                         <CardContent>

@@ -58,7 +58,7 @@ const emitRoomState = (io, roomKey) => {
 export const connectToSocket = (server, { corsOrigin = "*" } = {}) => {
     const io = new Server(server, {
         cors: {
-            origin: corsOrigin === "*" ? "*" : corsOrigin.split(",").map((s) => s.trim()),
+            origin: corsOrigin === "*" ? true : corsOrigin.split(",").map((s) => s.trim()),
             methods: ["GET", "POST"],
             allowedHeaders: ["*"],
             credentials: true
