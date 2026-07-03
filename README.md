@@ -166,6 +166,3 @@ If you get a **"Something went wrong"** message or connection issues, check thes
    If you host the backend on Render's free tier, the service automatically sleeps after 15 minutes of inactivity. When someone first visits the site, it will take 50 to 90 seconds for the backend server to wake up and connect.
 
 ---
-
-## 📄 License
-This project is licensed under the [ISC License](LICENSE). Developed by [mohsinmanzoor](https://github.com/mohsinmanzoor).
