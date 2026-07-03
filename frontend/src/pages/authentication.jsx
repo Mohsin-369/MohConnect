@@ -156,9 +156,8 @@ export default function Authentication() {
                             MohConnect establishes low-latency RTCPeerConnection lines directly between client instances, bypassing central storage relays.
                         </Typography>
                         <Divider sx={{ my: 4, borderColor: isDark ? "rgba(255,255,255,0.15)" : "rgba(17,17,17,0.15)", borderWidth: "1px" }} />
-                        <Typography sx={{ opacity: 0.7, fontSize: "0.9rem", fontFamily: "Courier New" }}>
-                            {"// PROTOCOL: WebRTC P2P Mesh"}
-                            <br />{"// ENCRYPT: TLS SRTP Secure Relay"}
+                        <Typography sx={{ opacity: 0.7, fontSize: "0.95rem", fontStyle: "italic" }}>
+                            "Technology is best when it brings people together."
                         </Typography>
                     </Box>
 
