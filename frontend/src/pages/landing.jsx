@@ -2,7 +2,7 @@ import React from 'react'
 import "../App.css"
 import { Link, useNavigate } from 'react-router-dom'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import Ferrofluid from './Ferrofluid';
+import Silk from './Silk';
 
 
 function P2PConnectionVisual() {
@@ -122,21 +122,12 @@ export default function LandingPage() {
     return (
         <div className='landingNew'>
             <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, zIndex: 0 }}>
-                <Ferrofluid
-                    colors={["#ffffff","#ffffff","#ffffff"]}
-                    speed={0.5}
-                    scale={1.6}
-                    turbulence={1}
-                    fluidity={0.1}
-                    rimWidth={0.2}
-                    sharpness={2.5}
-                    shimmer={1.5}
-                    glow={2}
-                    flowDirection="down"
-                    opacity={1}
-                    mouseInteraction
-                    mouseStrength={1}
-                    mouseRadius={0.35}
+                <Silk
+                    speed={2.9}
+                    scale={0.5}
+                    color="#e55e00"
+                    noiseIntensity={1.1}
+                    rotation={0}
                 />
             </div>
             

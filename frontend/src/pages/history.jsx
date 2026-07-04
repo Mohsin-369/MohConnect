@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import { IconButton } from '@mui/material';
 import '../App.css';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import Ferrofluid from './Ferrofluid';
+import Silk from './Silk';
 
 export default function History() {
     const { getHistoryOfUser } = useContext(AuthContext);
@@ -38,21 +38,12 @@ export default function History() {
     return (
         <div className="pageEarthWrap historyPageEarth" style={{ position: 'relative' }}>
             <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, zIndex: 0 }}>
-                <Ferrofluid
-                    colors={["#ffffff","#ffffff","#ffffff"]}
-                    speed={0.5}
-                    scale={1.6}
-                    turbulence={1}
-                    fluidity={0.1}
-                    rimWidth={0.2}
-                    sharpness={2.5}
-                    shimmer={1.5}
-                    glow={2}
-                    flowDirection="down"
-                    opacity={1}
-                    mouseInteraction
-                    mouseStrength={1}
-                    mouseRadius={0.35}
+                <Silk
+                    speed={2.9}
+                    scale={0.5}
+                    color="#e55e00"
+                    noiseIntensity={1.1}
+                    rotation={0}
                 />
             </div>
             <div className="navBar navBarEarth historyNavEarth" style={{ position: "relative", zIndex: 1 }}>
