@@ -621,7 +621,7 @@ export default function VideoMeetComponent() {
                         <Silk
                             speed={2.9}
                             scale={0.5}
-                            color="#e55e00"
+                            color="#ffffff"
                             noiseIntensity={1.1}
                             rotation={0}
                         />
