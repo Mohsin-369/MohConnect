@@ -625,18 +625,7 @@ export default function VideoMeetComponent() {
                             rotation={0}
                         />
                     </div>
-                    <div style={{ 
-                        width: "min(920px, 100%)", 
-                        background: "var(--bg-secondary)", 
-                        border: "2px solid var(--border-color)", 
-                        boxShadow: "var(--card-shadow)",
-                        padding: 24, 
-                        display: "grid", 
-                        gridTemplateColumns: "1.1fr 0.9fr", 
-                        gap: 24,
-                        color: "var(--text-primary)",
-                        zIndex: 1
-                    }}>
+                    <div className={styles.lobbyCard}>
                         <div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
                                 <Typography variant="h4" sx={{ fontWeight: 800, fontFamily: "var(--font-display)", textTransform: "uppercase" }}>Lobby</Typography>
@@ -689,17 +678,7 @@ export default function VideoMeetComponent() {
 
                             {activeLocalStream && <LobbyAudioVisualizer stream={activeLocalStream} />}
                         </div>
-                        <div style={{ 
-                            background: "#000000", 
-                            border: "2px solid var(--border-color)", 
-                            padding: 10,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            borderRadius: "8px",
-                            boxShadow: "var(--card-shadow)",
-                            overflow: "hidden"
-                        }}>
+                        <div className={styles.lobbyVideoWrapper}>
                             <video ref={localVideoref} autoPlay muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scaleX(-1)" }}></video>
                         </div>
                     </div>
