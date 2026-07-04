@@ -599,8 +599,17 @@ export default function VideoMeetComponent() {
     const handleDeny = (id) => socketRef.current?.emit?.("host-deny", id);
     const handleKick = (id) => socketRef.current?.emit?.("host-kick", id);
 
+    const getParticipantName = (socketListId) => {
+        const participant = roomState.participants.find((p) => p.socketId === socketListId);
+        return participant ? participant.displayName : (socketListId === "local" ? "You" : socketListId);
+    };
 
-
+    const getGridColumns = (count) => {
+        if (count <= 1) return "1fr";
+        if (count === 2) return "1fr 1fr";
+        if (count <= 4) return "repeat(2, 1fr)";
+        return "repeat(3, 1fr)";
+    };
 
     return (
         <div>
@@ -732,102 +741,211 @@ export default function VideoMeetComponent() {
                         </div>
                     ) : null}
 
-                    <Drawer
-                        anchor="right"
-                        open={showModal}
-                        onClose={() => setModal(false)}
-                        PaperProps={{
-                            sx: {
-                                width: { xs: "100vw", sm: 420 },
-                                maxWidth: "100vw",
-                                background: "rgba(255,255,255,0.92)",
-                                backdropFilter: "blur(10px)",
-                            }
-                        }}
-                    >
-                        <div className={styles.chatRoom}>
-                            <div className={styles.chatContainer}>
-                                <div className={styles.chatHeader}>
-                                    <h1>Chat</h1>
-                                    <p className={styles.chatSubTitle}>Room chat</p>
-                                </div>
+                    <div className={styles.mainContainerRow}>
+                        
+                        <div className={styles.videoSection}>
+                            {pinnedSocketId === null ? (
+                                // GRID MODE
+                                <div 
+                                    className={styles.videoGrid}
+                                    style={{
+                                        gridTemplateColumns: getGridColumns(videos.length + 1)
+                                    }}
+                                >
+                                    {/* Local User */}
+                                    <div className={styles.gridVideoWrapper} onClick={() => setPinnedSocketId("local")}>
+                                        <video
+                                            ref={ref => {
+                                                if (ref) {
+                                                    ref.srcObject = activeLocalStream;
+                                                    localThumbRef.current = ref;
+                                                }
+                                            }}
+                                            autoPlay
+                                            playsInline
+                                            muted
+                                            className={styles.gridVideo}
+                                            style={{ transform: "scaleX(-1)" }}
+                                        />
+                                        <div className={styles.videoLabel}>You (Local)</div>
+                                    </div>
 
-                                <div className={styles.chattingDisplay}>
-                                    {messages.length !== 0 ? messages.map((item, index) => {
-                                        const time = item.ts ? new Date(item.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-                                        const isMe = item.sender === username;
+                                    {/* Remote Users */}
+                                    {videos.map((video) => {
+                                        const pName = getParticipantName(video.socketId);
                                         return (
-                                            <div className={`${styles.chatMsgRow} ${isMe ? styles.chatMsgRowMe : ""}`} key={index}>
-                                                <div className={`${styles.chatBubble} ${isMe ? styles.chatBubbleMe : styles.chatBubbleOther}`}>
-                                                    <div className={styles.chatMeta}>
-                                                        <span className={styles.chatSender}>{isMe ? "You" : item.sender}</span>
-                                                        <span className={styles.chatTime}>{time}</span>
-                                                    </div>
-                                                    <div className={styles.chatText}>{item.data}</div>
-                                                </div>
+                                            <div 
+                                                key={video.socketId} 
+                                                className={styles.gridVideoWrapper}
+                                                onClick={() => setPinnedSocketId(video.socketId)}
+                                            >
+                                                <video
+                                                    ref={ref => {
+                                                        if (ref && video.stream) {
+                                                            ref.srcObject = video.stream;
+                                                        }
+                                                    }}
+                                                    autoPlay
+                                                    playsInline
+                                                    className={styles.gridVideo}
+                                                />
+                                                <div className={styles.videoLabel}>{pName}</div>
                                             </div>
-                                        )
-                                    }) : <p>No Messages Yet</p>}
+                                        );
+                                    })}
                                 </div>
+                            ) : (
+                                // FOCUS MODE (minimized on the left, focused on the right)
+                                <div className={styles.focusLayout}>
+                                    {/* Minimized Column */}
+                                    <div className={styles.minimizedColumn}>
+                                        {/* Local Mini Video (if not focused) */}
+                                        {pinnedSocketId !== "local" && (
+                                            <div className={styles.minimizedVideoWrapper} onClick={() => setPinnedSocketId("local")}>
+                                                <video
+                                                    ref={ref => {
+                                                        if (ref) {
+                                                            ref.srcObject = activeLocalStream;
+                                                            localThumbRef.current = ref;
+                                                        }
+                                                    }}
+                                                    autoPlay
+                                                    playsInline
+                                                    muted
+                                                    className={styles.minimizedVideo}
+                                                    style={{ transform: "scaleX(-1)" }}
+                                                />
+                                                <div className={styles.videoLabel}>You</div>
+                                            </div>
+                                        )}
 
-                                <div className={styles.chattingArea}>
-                                    <TextField
-                                        value={message}
-                                        onChange={(e) => setMessage(e.target.value)}
-                                        id="outlined-basic"
-                                        placeholder="Message..."
-                                        variant="outlined"
-                                        size="small"
-                                        fullWidth
-                                        onKeyDown={(e) => {
-                                            if (e.key === "Enter" && !e.shiftKey) {
-                                                e.preventDefault();
-                                                sendMessage();
-                                            }
-                                        }}
-                                    />
-                                    <Button className={styles.sendBtn} variant='contained' onClick={sendMessage}>Send</Button>
+                                        {/* Remote Mini Videos (excluding the focused one) */}
+                                        {videos.map((video) => {
+                                            if (pinnedSocketId === video.socketId) return null;
+                                            const pName = getParticipantName(video.socketId);
+                                            return (
+                                                <div 
+                                                    key={video.socketId} 
+                                                    className={styles.minimizedVideoWrapper}
+                                                    onClick={() => setPinnedSocketId(video.socketId)}
+                                                >
+                                                    <video
+                                                        ref={ref => {
+                                                            if (ref && video.stream) {
+                                                                ref.srcObject = video.stream;
+                                                            }
+                                                        }}
+                                                        autoPlay
+                                                        playsInline
+                                                        className={styles.minimizedVideo}
+                                                    />
+                                                    <div className={styles.videoLabel}>{pName}</div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+
+                                    {/* Focused Video Area */}
+                                    <div className={styles.focusedVideoArea}>
+                                        {pinnedSocketId === "local" ? (
+                                            <video
+                                                ref={ref => {
+                                                    if (ref) {
+                                                        ref.srcObject = activeLocalStream;
+                                                        mainVideoref.current = ref;
+                                                    }
+                                                }}
+                                                autoPlay
+                                                playsInline
+                                                muted
+                                                onClick={() => setPinnedSocketId(null)}
+                                                className={styles.focusedVideo}
+                                                style={{ transform: "scaleX(-1)" }}
+                                            />
+                                        ) : (
+                                            (() => {
+                                                const focusedVideoObj = videos.find(v => v.socketId === pinnedSocketId);
+                                                return (
+                                                    <video
+                                                        ref={ref => {
+                                                            if (ref) {
+                                                                if (focusedVideoObj?.stream) {
+                                                                    ref.srcObject = focusedVideoObj.stream;
+                                                                }
+                                                                mainVideoref.current = ref;
+                                                            }
+                                                        }}
+                                                        autoPlay
+                                                        playsInline
+                                                        onClick={() => setPinnedSocketId(null)}
+                                                        className={styles.focusedVideo}
+                                                    />
+                                                );
+                                            })()
+                                        )}
+                                        <div className={styles.videoLabel}>
+                                            {pinnedSocketId === "local" ? "You (Focused)" : `${getParticipantName(pinnedSocketId)} (Focused)`}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Side Chat Panel (if open) */}
+                        {showModal && (
+                            <div className={styles.sideChatPanel}>
+                                <div className={styles.chatRoom} style={{ padding: '16px' }}>
+                                    <div className={styles.chatContainer}>
+                                        <div className={styles.chatHeader} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                            <div>
+                                                <h1>Chat</h1>
+                                                <p className={styles.chatSubTitle} style={{ margin: '2px 0' }}>Room chat</p>
+                                            </div>
+                                            <IconButton onClick={() => setModal(false)} size="small" style={{ border: 'none', background: 'transparent' }}>
+                                                <span style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>&times;</span>
+                                            </IconButton>
+                                        </div>
+
+                                        <div className={styles.chattingDisplay} style={{ marginBottom: '60px' }}>
+                                            {messages.length !== 0 ? messages.map((item, index) => {
+                                                const time = item.ts ? new Date(item.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+                                                const isMe = item.sender === username;
+                                                return (
+                                                    <div className={`${styles.chatMsgRow} ${isMe ? styles.chatMsgRowMe : ""}`} key={index}>
+                                                        <div className={`${styles.chatBubble} ${isMe ? styles.chatBubbleMe : styles.chatBubbleOther}`}>
+                                                            <div className={styles.chatMeta}>
+                                                                <span className={styles.chatSender}>{isMe ? "You" : item.sender}</span>
+                                                                <span className={styles.chatTime}>{time}</span>
+                                                            </div>
+                                                            <div className={styles.chatText}>{item.data}</div>
+                                                        </div>
+                                                    </div>
+                                                )
+                                            }) : <p style={{ opacity: 0.5, textAlign: 'center', marginTop: '20px' }}>No Messages Yet</p>}
+                                        </div>
+
+                                        <div className={styles.chattingArea} style={{ padding: '8px 0 0' }}>
+                                            <TextField
+                                                value={message}
+                                                onChange={(e) => setMessage(e.target.value)}
+                                                id="outlined-basic"
+                                                placeholder="Message..."
+                                                variant="outlined"
+                                                size="small"
+                                                fullWidth
+                                                onKeyDown={(e) => {
+                                                    if (e.key === "Enter" && !e.shiftKey) {
+                                                        e.preventDefault();
+                                                        sendMessage();
+                                                    }
+                                                }}
+                                            />
+                                            <Button className={styles.sendBtn} variant='contained' onClick={sendMessage}>Send</Button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </Drawer>
-
-                    <div className={styles.stage}>
-                        <video
-                            className={styles.mainVideo}
-                            ref={mainVideoref}
-                            autoPlay
-                            playsInline
-                            muted={pinnedSocketId === null}
-                            onClick={() => setPinnedSocketId(null)}
-                        />
-
-                        <div className={styles.thumbnails}>
-                            <video
-                                className={`${styles.thumb} ${pinnedSocketId === null ? styles.thumbActive : ""}`}
-                                ref={localThumbRef}
-                                autoPlay
-                                playsInline
-                                muted
-                                onClick={() => setPinnedSocketId(null)}
-                            />
-
-                            {videos.map((video) => (
-                                <video
-                                    key={video.socketId}
-                                    className={`${styles.thumb} ${pinnedSocketId === video.socketId ? styles.thumbActive : ""}`}
-                                    data-socket={video.socketId}
-                                    onClick={() => setPinnedSocketId(video.socketId)}
-                                    ref={ref => {
-                                        if (ref && video.stream) {
-                                            ref.srcObject = video.stream;
-                                        }
-                                    }}
-                                    autoPlay
-                                    playsInline
-                                />
-                            ))}
-                        </div>
+                        )}
                     </div>
 
                     <Drawer

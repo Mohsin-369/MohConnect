@@ -224,3 +224,155 @@
     background: var(--button-bg-hover) !important;
     color: var(--button-text-hover) !important;
 }
+
+/* Modern Grid and Focus layout styles */
+.mainContainerRow {
+    display: flex;
+    flex-direction: row;
+    height: calc(100vh - 100px);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.videoSection {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sideChatPanel {
+    width: 380px;
+    flex: 0 0 380px;
+    height: 100%;
+    border-left: 2px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.videoGrid {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    max-height: calc(100vh - 200px);
+    align-items: center;
+    justify-content: center;
+}
+
+.gridVideoWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #080809;
+    border: 3px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gridVideoWrapper:hover {
+    border-color: var(--accent-neon);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.gridVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000000;
+}
+
+.videoLabel {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(8, 8, 9, 0.75);
+    backdrop-filter: blur(4px);
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    z-index: 3;
+}
+
+.focusLayout {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    max-height: calc(100vh - 200px);
+    align-items: stretch;
+}
+
+.minimizedColumn {
+    width: 220px;
+    flex: 0 0 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    height: 100%;
+    padding-right: 6px;
+}
+
+.minimizedVideoWrapper {
+    position: relative;
+    width: 100%;
+    height: 124px;
+    flex: 0 0 124px;
+    background: #080809;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.minimizedVideoWrapper:hover {
+    border-color: var(--accent-neon);
+}
+
+.minimizedVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.focusedVideoArea {
+    flex: 1;
+    position: relative;
+    background: #080809;
+    border: 3px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.focusedVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
