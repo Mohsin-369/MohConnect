@@ -27,6 +27,8 @@
   - **Lock Room** to prevent new participants from joining.
   - **Remove Participants** directly from the panel.
 - ✋ **Interactive Meeting Actions** — Raise hand to alert the host, and trigger instant emoji reactions (burst animations).
+- 📱 **Mobile Responsive Layouts** — Fully optimized for phone and tablet screens. Navigation bars, grid views, form inputs, history logs, and call control panels automatically scale and stack for an optimized experience.
+- 📦 **PWA & Mobile App Installation** — Full Progressive Web App configurations support installing the application directly onto your mobile home screen (iOS & Android) with the orange `'M'` brand icon.
 
 ---
 

@@ -613,12 +613,32 @@
 
   .landingNav,
   .navBar {
-    padding: 16px;
+    padding: 12px 16px;
   }
 
   .landingNav h2,
   .navBarBrand h2 {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
+  }
+
+  .landingNav .navlist,
+  .navBarActions {
+    gap: 8px;
+  }
+
+  .landingLink,
+  .landingBtn,
+  .landingPrimary,
+  .landingSecondary,
+  .btnEarthGhost,
+  .btnEarthPrimary {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+
+  .navLinkEarth {
+    display: none; /* Hide redundant History text next to history button on mobile */
   }
 
   .landingVisual {
@@ -633,5 +653,32 @@
 
   .tech-details-row {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* Make join meeting code row stack vertically on phones */
+  .meetJoinRowEarth {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .meetJoinRowEarth :global(.MuiTextField-root) {
+    width: 100%;
+  }
+
+  .meetJoinRowEarth button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* History page header adjustments */
+  .historyTitleEarth {
+    font-size: 1.4rem;
+  }
+
+  .historySubtitleEarth {
+    display: none; /* Hide lengthy subtitle on mobile navbar */
   }
 }

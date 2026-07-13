@@ -480,4 +480,19 @@
         justify-content: space-around;
         box-shadow: 4px 4px 0px var(--border-color);
     }
+    
+    @media (max-width: 600px) {
+        .buttonContainers {
+            bottom: 8px;
+            padding: 6px 8px;
+            width: calc(100% - 16px);
+            gap: 4px;
+            justify-content: center;
+        }
+        
+        .buttonContainers :global(.MuiIconButton-root) {
+            padding: 6px;
+            border-width: 1.5px;
+        }
+    }
 }

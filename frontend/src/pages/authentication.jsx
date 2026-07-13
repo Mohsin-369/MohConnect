@@ -190,6 +190,22 @@ export default function Authentication() {
                             maxWidth: 400
                         }}
                     >
+                        {/* Mobile Back Button */}
+                        <Box sx={{ display: { xs: "block", sm: "none" }, width: "100%", mb: 3 }}>
+                            <Button 
+                                startIcon={<ArrowBackIcon />}
+                                onClick={() => navigate("/")}
+                                sx={{
+                                    color: "text.primary",
+                                    fontFamily: "var(--font-display)",
+                                    fontWeight: 700,
+                                    textTransform: "uppercase"
+                                }}
+                            >
+                                Back to website
+                            </Button>
+                        </Box>
+
                         <Avatar sx={{ m: 1, bgcolor: isDark ? '#FAF9F6' : '#111111', color: isDark ? '#080809' : '#FAF9F6', borderRadius: 0, border: `2px solid ${isDark ? '#FAF9F6' : '#111111'}` }}>
                             <LockOutlinedIcon />
                         </Avatar>
